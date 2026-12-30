@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reedjoin"
+version = "0.1.0"
+description = "Review and refit papyrus fiber paths in a local CT crop"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "tifffile>=2024.8.24",
+    "defusedxml>=0.7.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "imagecodecs>=2024.9.22"]
+
+[project.scripts]
+reedjoin = "reedjoin.__main__:main"
+
+[tool.setuptools]
+packages = ["reedjoin"]
+
+[tool.setuptools.package-data]
+reedjoin = ["web/*.css", "web/*.html", "web/*.js"]

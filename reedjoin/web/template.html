@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Reedjoin · Trace review</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<header>
+<div class="rail">
+<div class="brand"><svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 32Q6 20 14 17T24 5M12 34Q12 26 20 21T31 4M20 34Q21 28 27 25T35 12"/><path d="M4 19Q5 11 14 5"/></svg>Reedjoin</div>
+<span class="context" id="badge">Trace review</span>
+<span class="spacer"></span>
+<button id="guide" class="plain"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="10" cy="10" r="8.2"/><path d="M7 7.8a3 3 0 1 1 5.1 2C10.7 11 10 11.3 10 13M10 14v1"/></svg>Guide</button>
+<button id="export" class="primary" disabled><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span id="exportLabel">Export (0)</span></button>
+</div>
+</header>
+<main>
+<div class="headline">
+  <div><h1 id="heading">Inspect the joins</h1><p id="summary"></p></div>
+  <div id="progressBox"><div class="progressText"><span id="count"></span><span id="kept"></span></div><progress id="progress" value="0" max="1" aria-label="Reviewed"></progress></div>
+</div>
+<section id="empty" hidden><h2>No joins on this page</h2><p id="emptyText"></p></section>
+<div class="workspace" id="workspace">
+  <nav aria-label="Review queue">
+    <div class="navHead"><h2>Queue</h2><span id="howmany"></span></div>
+    <div id="items"></div>
+    <div class="navFoot" id="navFoot"></div>
+  </nav>
+  <article>
+    <div class="viewtop">
+      <div class="join"><span id="no"></span><h2 id="chosen"></h2></div>
+      <div class="switch" aria-label="View" role="group"><button id="slices" aria-pressed="true">CT slices</button><button id="orbit" aria-pressed="false">3D trace</button></div>
+    </div>
+    <div class="scope">
+      <div id="planes">
+        <div class="plane tall"><canvas id="cut1" aria-label="First axial plane"></canvas><span id="cap1"></span></div>
+        <div class="plane tall"><canvas id="cut2" aria-label="Second axial plane"></canvas><span id="cap2"></span></div>
+        <div class="plane end"><canvas id="cut3" aria-label="Transverse plane"></canvas><span id="cap3"></span></div>
+      </div>
+      <div id="space" hidden><canvas id="orbitView" tabindex="0" aria-label="3D trace. Drag or use the arrow keys to turn."></canvas><div class="hint">Drag to turn · <button id="resetView">Reset view</button></div></div>
+      <div class="scrub"><label for="range">Section <output id="pos"></output></label><input type="range" min="0" max="24" step="1" value="12" id="range"><span id="coordinates"></span></div>
+      <div class="key"><span><i class="line"></i>CT fit</span><label><input type="checkbox" id="base" checked><i class="line base"></i>Fixed curve</label><label id="originalLabel" hidden><input type="checkbox" id="original"><i class="line reference"></i>Recorded</label><label class="last"><input type="checkbox" id="overlay" checked>Overlays</label></div>
+    </div>
+    <p id="notice" hidden role="status"></p>
+    <div class="stats" id="stats"></div>
+    <div class="actionbar">
+      <button id="previous" class="arrow" aria-label="Previous item">←</button><button id="next" class="arrow" aria-label="Next item">→</button>
+      <span id="decision" aria-live="polite"></span><button class="plain" id="clear">Reset</button>
+      <span class="spacer"></span><button id="pass">Pass<kbd>S</kbd></button><button class="primary" id="keep">Keep<kbd>K</kbd></button>
+    </div>
+  </article>
+</div>
+<footer><span id="foot"></span><span id="source"></span></footer>
+<p class="sr" id="status" role="status"></p>
+</main>
+<dialog id="help"><form method="dialog"><button class="x" aria-label="Close guide">×</button></form>
+<h2>How to read a join</h2>
+<p>Move the section slider along the proposed line. Each image cuts through the CT at the selected point. Check the fiber wall in all three views. Each scale bar spans five CT voxels. Switch off the overlays to see whether the texture continues through the gap.</p>
+<p>The green line follows the CT. Amber dashes show what the end tangents predict on their own. Both lines project onto the slice, so check the moving dot where the green line meets the plane. In 3D, drag the trace or use the arrow keys.</p>
+<p id="helpReference" hidden>Turn on Recorded to see the stored trace in purple. The comparison uses the reference only after the fit.</p><p id="helpMode"></p>
+<p><kbd>K</kbd> keeps a line for export. <kbd>S</kbd> passes over it. Use ← and → to revisit a decision. Reset clears the current one. Choices last until you close or reload this page.</p>
+<p>The NML file contains new trees with fresh IDs. The JSON file records the chosen paths and their source ends. Both use full-resolution coordinates. The original annotation stays untouched.</p>
+<p class="fine" id="helpCredit"></p>
+</dialog>
+<dialog id="save"><form method="dialog"><button class="x" aria-label="Close export">×</button></form>
+<h2 id="saveTitle">Export kept joins</h2>
+<p>Each NML tree contains one approved path. Include the visible ends for context, or export just the section between them.</p>
+<label class="checkline"><input id="extend" type="checkbox" checked>Include visible ends</label>
+<div class="dl"><button id="download" class="primary">Download NML</button><button id="records">Path data · JSON</button></div>
+<p id="downloadStatus" role="status"></p>
+</dialog>
+<script type="application/json" id="data">%%CASE%%</script>
+<script>%%JS%%</script>
+</body>
+</html>

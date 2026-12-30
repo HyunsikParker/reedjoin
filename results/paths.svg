@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="514" viewBox="0 0 1200 514" role="img">
+<title>How close was the fit to the stored line?</title>
+<desc>Mean distance in CT voxels. Shorter bars mean a closer match. Both ends were given.</desc>
+<rect width="1200" height="514" fill="#f7f6f0"/>
+<text x="35" y="52" font-family="Georgia,serif" text-anchor="start" font-size="37" font-weight="400" fill="#182d28">How close was the fit to the stored line?</text>
+<text x="36" y="88" font-family="Arial,sans-serif" text-anchor="start" font-size="21" font-weight="400" fill="#546661">Mean distance in CT voxels. Shorter bars mean a closer match. Both ends were given.</text>
+<path d="M36 111L1164 111" stroke="#ccd6ce"/>
+<path d="M206 125L206 440" stroke="#ccd6ce"/>
+<path d="M684 125L684 440" stroke="#ccd6ce"/>
+<text x="36" y="153" font-family="Arial,sans-serif" text-anchor="start" font-size="19" font-weight="400" fill="#546661">Method</text>
+<text x="230" y="154" font-family="Arial,sans-serif" text-anchor="start" font-size="24" font-weight="600" fill="#182d28">PHercParis4  /  70 paths</text>
+<text x="709" y="154" font-family="Arial,sans-serif" text-anchor="start" font-size="24" font-weight="600" fill="#182d28">PHerc0332  /  68 paths</text>
+<text x="36" y="188" font-family="Arial,sans-serif" text-anchor="start" font-size="20" font-weight="600" fill="#05634f">Two starts</text>
+<rect x="230" y="172" width="335" height="18" fill="#e3e7df"/>
+<rect x="230" y="172" width="138.54" height="18" fill="#05634f"/>
+<text x="664" y="188" font-family="monospace" text-anchor="end" font-size="20" font-weight="600" fill="#182d28">1.24</text>
+<rect x="709" y="172" width="335" height="18" fill="#e3e7df"/>
+<rect x="709" y="172" width="172.42" height="18" fill="#05634f"/>
+<text x="1143" y="188" font-family="monospace" text-anchor="end" font-size="20" font-weight="600" fill="#182d28">1.54</text>
+<text x="36" y="266" font-family="Arial,sans-serif" text-anchor="start" font-size="20" font-weight="400" fill="#182d28">One start</text>
+<rect x="230" y="250" width="335" height="18" fill="#e3e7df"/>
+<rect x="230" y="250" width="155.38" height="18" fill="#a26a2e"/>
+<text x="664" y="266" font-family="monospace" text-anchor="end" font-size="20" font-weight="400" fill="#182d28">1.39</text>
+<rect x="709" y="250" width="335" height="18" fill="#e3e7df"/>
+<rect x="709" y="250" width="175.27" height="18" fill="#a26a2e"/>
+<text x="1143" y="266" font-family="monospace" text-anchor="end" font-size="20" font-weight="400" fill="#182d28">1.57</text>
+<text x="36" y="344" font-family="Arial,sans-serif" text-anchor="start" font-size="20" font-weight="400" fill="#182d28">Fixed curve</text>
+<rect x="230" y="328" width="335" height="18" fill="#e3e7df"/>
+<rect x="230" y="328" width="270.95" height="18" fill="#82978f"/>
+<text x="664" y="344" font-family="monospace" text-anchor="end" font-size="20" font-weight="400" fill="#182d28">2.43</text>
+<rect x="709" y="328" width="335" height="18" fill="#e3e7df"/>
+<rect x="709" y="328" width="311.76" height="18" fill="#82978f"/>
+<text x="1143" y="344" font-family="monospace" text-anchor="end" font-size="20" font-weight="400" fill="#182d28">2.79</text>
+<text x="36" y="423" font-family="Arial,sans-serif" text-anchor="start" font-size="20" font-weight="400" fill="#182d28">Straight line</text>
+<rect x="230" y="407" width="335" height="18" fill="#e3e7df"/>
+<rect x="230" y="407" width="244.47" height="18" fill="#82978f"/>
+<text x="664" y="423" font-family="monospace" text-anchor="end" font-size="20" font-weight="400" fill="#182d28">2.19</text>
+<rect x="709" y="407" width="335" height="18" fill="#e3e7df"/>
+<rect x="709" y="407" width="317.85" height="18" fill="#82978f"/>
+<text x="1143" y="423" font-family="monospace" text-anchor="end" font-size="20" font-weight="400" fill="#182d28">2.85</text>
+<path d="M36 453L1164 453" stroke="#ccd6ce"/>
+<text x="36" y="488" font-family="Arial,sans-serif" text-anchor="start" font-size="19" font-weight="400" fill="#546661">Scale: 0 to 3 voxels. Each path counts once. Two empty image chunks remain in the test.</text>
+</svg>
